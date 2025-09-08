@@ -1,12 +1,23 @@
 import TodoItem from "./TodoItem";
 import EditTodo from "./EditTodo";
 
-function TodoList({ todoList, deleteTodo, toggleTodo, toggleEditTodo }) {
+function TodoList({
+	todoList,
+	deleteTodo,
+	toggleTodo,
+	toggleEditTodo,
+	editTodo,
+}) {
 	return todoList.length ? (
 		<ul>
 			{todoList.map((todo) =>
 				todo.edit ? (
-					<EditTodo key={todo.id} todo={todo} />
+					<EditTodo
+						key={todo.id}
+						todo={todo}
+						cancelEditTodo={() => toggleEditTodo(todo.id)}
+						editTodo={(content) => editTodo(todo.id, content)}
+					/>
 				) : (
 					<TodoItem
 						key={todo.id}
