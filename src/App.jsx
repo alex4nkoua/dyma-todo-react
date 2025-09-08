@@ -15,12 +15,16 @@ function App() {
 		setTodoList([...todoList, todo]);
 	}
 
+	function deleteTodo(id) {
+		setTodoList(todoList.filter((todo) => todo.id !== id));
+	}
+
 	return (
 		<div className="d-flex flex-row justify-content-center align-items-center p-20">
 			<div className="card container p-20">
 				<h1 className="mb-20">Todo list</h1>
 				<AddTodo addTodo={addTodo} />
-				<TodoList />
+				<TodoList todoList={todoList} deleteTodo={deleteTodo} />
 			</div>
 		</div>
 	);
