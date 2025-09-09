@@ -7,6 +7,7 @@ function TodoList({
 	toggleTodo,
 	toggleEditTodo,
 	editTodo,
+	selectTodo,
 }) {
 	return todoList.length ? (
 		<ul>
@@ -25,6 +26,7 @@ function TodoList({
 						deleteTodo={() => deleteTodo(todo.id)}
 						toggleTodo={() => toggleTodo(todo.id)}
 						editTodo={() => toggleEditTodo(todo.id)}
+						selectTodo={() => selectTodo(todo.id)}
 					/>
 				)
 			)}
