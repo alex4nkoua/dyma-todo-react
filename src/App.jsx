@@ -1,6 +1,7 @@
 import { useState } from "react";
 import AddTodo from "./components/AddTodo";
 import TodoList from "./components/TodoList";
+import themeContext from "./context/theme";
 
 function App() {
 	const [todoList, setTodoList] = useState([]);
@@ -76,21 +77,35 @@ function App() {
 		);
 	}
 
+	const [theme, setTheme] = useState("primary");
+
+	function handleChangeTheme(e) {
+		setTheme(e.target.value);
+	}
+
 	return (
-		<div className="d-flex flex-row justify-content-center align-items-center p-20">
-			<div className="card container p-20">
-				<h1 className="mb-20">Todo list</h1>
-				<AddTodo addTodo={addTodo} />
-				<TodoList
-					todoList={todoList}
-					deleteTodo={deleteTodo}
-					toggleTodo={toggleTodo}
-					toggleEditTodo={toggleEditTodo}
-					editTodo={editTodo}
-					selectTodo={selectTodo}
-				/>
+		<themeContext.Provider value={theme}>
+			<div className="d-flex flex-row justify-content-center align-items-center p-20">
+				<div className="card container p-20">
+					<h1 className="mb-20 d-flex flex-row justify-content-center align-items-center">
+						<span className="flex-fill">Todo list</span>
+						<select value={theme} onChange={handleChangeTheme}>
+							<option value="primary">Rouge</option>
+							<option value="secondary">Bleu</option>
+						</select>
+					</h1>
+					<AddTodo addTodo={addTodo} />
+					<TodoList
+						todoList={todoList}
+						deleteTodo={deleteTodo}
+						toggleTodo={toggleTodo}
+						toggleEditTodo={toggleEditTodo}
+						editTodo={editTodo}
+						selectTodo={selectTodo}
+					/>
+				</div>
 			</div>
-		</div>
+		</themeContext.Provider>
 	);
 }
 

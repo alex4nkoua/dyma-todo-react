@@ -1,3 +1,5 @@
+import Button from "./Button";
+
 function TodoItem({ todo, deleteTodo, toggleTodo, editTodo, selectTodo }) {
 	return (
 		<li
@@ -9,33 +11,31 @@ function TodoItem({ todo, deleteTodo, toggleTodo, editTodo, selectTodo }) {
 			<span className="flex-fill mr-15">
 				{todo.content} {todo.done && "( ✔ )"}
 			</span>
-			<button
+
+			<Button
+				text="Valider"
 				onClick={(e) => {
 					e.stopPropagation();
 					toggleTodo();
 				}}
-				className="btn btn-primary mr-15"
-			>
-				Valider
-			</button>
-			<button
+				className="mr-15"
+			/>
+			<Button
+				text="Modifier"
 				onClick={(e) => {
 					e.stopPropagation();
 					editTodo();
 				}}
-				className="btn btn-primary mr-15"
-			>
-				Modifier
-			</button>
-			<button
+				className="mr-15"
+			/>
+			<Button
+				text="Supprimer"
 				onClick={(e) => {
 					e.stopPropagation();
 					deleteTodo();
 				}}
-				className="btn btn-reverse-primary mr-15"
-			>
-				Supprimer
-			</button>
+				className="mr-15"
+			/>
 		</li>
 	);
 }
