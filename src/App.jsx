@@ -1,5 +1,12 @@
+import TodoFeature from "./components/TodoFeature";
+import TodoProvider from "./components/TodoProvider";
+
 function App() {
-	return <h1>Hello world</h1>;
+	return (
+		<TodoProvider>
+			<TodoFeature />
+		</TodoProvider>
+	);
 }
 
 export default App;
