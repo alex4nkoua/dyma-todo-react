@@ -1,39 +1,22 @@
+import { useContext } from "react";
 import TodoItem from "./TodoItem";
 import EditTodo from "./EditTodo";
+import { TodoStateContext } from "../context/TodoContext";
 
-function TodoList({
-	todoList,
-	deleteTodo,
-	toggleTodo,
-	toggleEditTodo,
-	editTodo,
-	selectTodo,
-}) {
-	return todoList.length ? (
+export default function TodoList() {
+	const state = useContext(TodoStateContext);
+
+	return state.todoList.length ? (
 		<ul>
-			{todoList.map((todo) =>
+			{state.todoList.map((todo) =>
 				todo.edit ? (
-					<EditTodo
-						key={todo.id}
-						todo={todo}
-						cancelEditTodo={() => toggleEditTodo(todo.id)}
-						editTodo={(content) => editTodo(todo.id, content)}
-					/>
+					<EditTodo key={todo.id} todo={todo} />
 				) : (
-					<TodoItem
-						key={todo.id}
-						todo={todo}
-						deleteTodo={() => deleteTodo(todo.id)}
-						toggleTodo={() => toggleTodo(todo.id)}
-						editTodo={() => toggleEditTodo(todo.id)}
-						selectTodo={() => selectTodo(todo.id)}
-					/>
+					<TodoItem key={todo.id} todo={todo} />
 				)
 			)}
 		</ul>
 	) : (
-		<p> Aucune Todo pour le moment</p>
+		<p>Aucune tâche en cours </p>
 	);
 }
-
-export default TodoList;
